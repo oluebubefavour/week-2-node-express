@@ -1,0 +1,60 @@
+const express = require('express')
+const app = express()
+const port = 3000
+
+require('dotenv').config();
+const path = require('path');
+const PORT = process.env.PORT || port;
+
+app.use(express.json());
+
+app.use((req, res, next) => {
+    console.log(`${req.method} ${req.url} - ${new Date()}`);
+    next(); // pass to next handler(required!)
+});
+
+app.post('/echo', (req, res) => {
+    res.json({echoed: req.body});
+});
+
+app.get('/', (req, res) => {
+  res.send('Hello from Express!');
+});
+
+app.get('/user/:id', (req, res) => {
+  const id = req.params.id;
+  console.log(id);
+  res.send(id);
+});
+
+app.get('/user', (req, res) => {
+  const id = req.query.id;
+  console.log(id);
+  res.send(id);
+});
+
+//serve static files
+app.use(express.static(path.join(__dirname, 'public')));
+
+//serve the main page
+app.get('/about', (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'about.html'));
+});
+
+app.listen(PORT, () => {
+  console.log(`server running on http://localhost:${PORT}`);
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
